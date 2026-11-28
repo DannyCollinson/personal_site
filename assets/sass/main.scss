@@ -1142,6 +1142,10 @@
 				> :last-child {
 					margin-bottom: 0;
 				}
+
+				&:only-child {
+					width: 100%;
+				}
 			}
 		}
 	}

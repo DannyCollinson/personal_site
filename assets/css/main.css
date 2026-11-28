@@ -2685,6 +2685,10 @@ input, select, textarea {
 				margin-bottom: 0;
 			}
 
+			.features article .inner:only-child {
+				width: 100%;
+			}
+
 /* Header */
 
 	#header {
