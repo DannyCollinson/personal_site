@@ -1,306 +1,573 @@
-<!DOCTYPE HTML>
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-	<title>Home - Danny Collinson</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
-	<link rel="icon" type="image/x-icon" href="/images/favicon1.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danny Collinson</title>
+<meta name="description" content="Data engineer at Nationwide and co-founder of Mavira AI, building data and machine learning systems across insurance, biology, geospatial, and astrophysics.">
+<link rel="canonical" href="https://dannycollinson.com/">
+<meta name="theme-color" content="#171511">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Danny Collinson">
+<meta property="og:description" content="Data engineer at Nationwide and co-founder of Mavira AI, building data and machine learning systems across insurance, biology, geospatial, and astrophysics.">
+<meta property="og:url" content="https://dannycollinson.com/">
+<meta property="og:image" content="https://dannycollinson.com/images/profile_photo.jpg">
+<meta property="og:image:alt" content="Headshot of Danny Collinson">
+<meta property="profile:first_name" content="Danny">
+<meta property="profile:last_name" content="Collinson">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f0e6;
+  --ink: #221f1a;
+  --ink-2: #4f493f;
+  --ink-3: #6f685b;
+  --rule: #d9d1c1;
+  --accent: #b23a26;
+  --margin: #dc9a8a;
+  --fig-filter: none;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171511;
+  --ink: #ebe4d6;
+  --ink-2: #bdb5a5;
+  --ink-3: #958c7c;
+  --rule: #34302a;
+  --accent: #e8765c;
+  --margin: #6e3326;
+  --fig-filter: brightness(.88);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--paper); padding: .5rem 1rem; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.icon { width: 1em; height: 1em; flex: none; }
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 3.5rem 2.5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+/* double red rule, like a notebook margin */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 5px;
+  border-left: 1px solid var(--margin);
+  border-right: 1px solid var(--margin);
+}
+.portrait {
+  display: block;
+  width: 84px; height: 84px;
+  border-radius: 2px;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+  filter: var(--fig-filter);
+}
+.sidebar h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  margin: 0 0 .35rem;
+}
+.tagline { font-style: italic; color: var(--ink-2); margin: 0 0 .9rem; line-height: 1.35; }
+.roles { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+
+.label { margin: 0 0 .5rem; color: var(--ink-3); font-size: 1rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  padding: .2rem 0;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.toc .n { width: 1ch; font-variant-numeric: lining-nums; color: var(--ink-3); }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current] { color: var(--ink); }
+.toc a[aria-current] .n { color: var(--accent); }
+.toc a[aria-current]::after { content: "←"; color: var(--accent); font-size: .9em; }
+
+.contact { list-style: none; margin: 0; padding: 0; font-size: 1rem; }
+.contact a { display: inline-flex; align-items: center; gap: .6rem; padding: .15rem 0; color: var(--ink-2); text-decoration: none; }
+.contact a:hover { color: var(--accent); }
+.contact .icon { width: .95em; height: .95em; color: var(--ink-3); }
+.contact a:hover .icon { color: var(--accent); }
+
+.theme-toggle {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: inherit; font-size: .95rem;
+  color: var(--ink-3);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: .3rem .85rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+[data-theme="dark"] .i-moon, :root:not([data-theme="dark"]) .i-sun { display: none; }
+
+/* ---------- main ---------- */
+main { padding: 4rem 3.5rem 6rem 4.5rem; }
+.measure { max-width: 42rem; }
+section { scroll-margin-top: 2rem; }
+
+.abstract { margin: 0 0 4rem; padding: 0 1.5rem; }
+.abstract .label { text-align: center; color: var(--accent); margin-bottom: .75rem; }
+.abstract p.lede {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 400;
+  text-align: center;
+  text-wrap: balance;
+}
+
+h2 {
+  display: flex; align-items: baseline; gap: 1rem;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 4.5rem 0 1rem;
+}
+#about h2 { margin-top: 0; }
+h2 .n { font-variant-numeric: lining-nums; color: var(--accent); font-weight: 500; }
+p { margin: 0 0 1rem; }
+.intro { color: var(--ink-2); }
+
+/* entries */
+.entry { padding: 1.75rem 0; border-top: 1px solid var(--rule); }
+.entry:first-of-type { border-top: 0; padding-top: .75rem; }
+.entry.with-fig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 0 2rem;
+  align-items: start;
+}
+.entry h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; margin: 0 0 .5rem; }
+.entry h3 .org-sub { font-weight: 400; color: var(--ink-2); }
+.role + .role { margin-top: 1.1rem; }
+.role-line {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 0 1rem;
+  margin: 0 0 .35rem;
+}
+.role-title { font-style: italic; }
+.date { color: var(--ink-3); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.entry ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.entry li { margin: .3rem 0; padding-left: .15rem; }
+.entry li::marker { color: var(--ink-3); }
+
+figure { margin: 0; }
+.fig { margin-top: .4rem; }
+.fig img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 3; object-fit: cover;
+  border: 1px solid var(--rule);
+  filter: var(--fig-filter);
+}
+.fig img.top { object-position: top; }
+[data-theme="dark"] .fig img.bright { filter: brightness(.78); }
+.fig figcaption, .tbl figcaption { font-size: .85rem; line-height: 1.4; color: var(--ink-2); margin-top: .55rem; }
+.fig figcaption b, .tbl figcaption b { color: var(--ink); font-weight: 600; }
+
+/* education */
+.edu { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; padding-top: .5rem; }
+.edu p { margin: 0; }
+.edu .deg { font-weight: 600; }
+.edu .school { color: var(--ink-2); }
+
+/* skills table, booktabs-style */
+.tbl { margin: 1.5rem 0 0; }
+.tbl figcaption { margin: 0 0 .6rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+thead th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: .5rem .75rem; }
+td { padding: .45rem .75rem; vertical-align: top; color: var(--ink-2); }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; white-space: nowrap; }
+td:first-child { color: var(--ink); font-style: italic; }
+tbody tr:first-child td { padding-top: .65rem; }
+tbody tr:last-child td { padding-bottom: .65rem; }
+
+.colophon { margin-top: 5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--ink-3); }
+.colophon a { color: inherit; }
+
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  .entry.with-fig { grid-template-columns: minmax(0, 1fr) 150px; gap: 0 1.5rem; }
+}
+@media (max-width: 860px) {
+  body { font-size: 1.0625rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: relative; height: auto; overflow: visible; padding: 2.5rem 1.25rem 2rem; gap: 1.5rem; }
+  .sidebar::after { top: auto; left: 0; width: auto; height: 5px; border: 0; border-top: 1px solid var(--margin); border-bottom: 1px solid var(--margin); }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .toc a[aria-current]::after { content: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .theme-toggle { position: absolute; top: 2.5rem; right: 1.25rem; margin: 0; }
+  main { padding: 2.5rem 1.25rem 5rem; }
+  .abstract { padding: 0; margin-bottom: 3rem; }
+  .abstract p.lede { font-size: 1.3rem; }
+  h2 { margin-top: 3.5rem; }
+  .entry.with-fig { grid-template-columns: 1fr; }
+  .fig { max-width: 300px; margin-top: 1.25rem; }
+  td, th { padding-left: .4rem; padding-right: .4rem; }
+}
+
+/* ---------- print: a clean one-page-ish résumé ---------- */
+@media print {
+  :root, [data-theme="dark"] {
+    color-scheme: light;
+    --paper: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --accent: #000; --fig-filter: none;
+  }
+  @page { margin: 14mm 16mm; }
+  body { font-size: 10.5pt; line-height: 1.4; }
+  .layout { display: block; max-width: none; }
+  .sidebar { position: static; height: auto; overflow: visible; padding: 0 0 10pt; gap: 6pt; display: block; }
+  .sidebar::after, .toc, .theme-toggle, .skip, .portrait, .fig, .abstract { display: none; }
+  .sidebar h1 { font-size: 20pt; }
+  .roles { display: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 14pt; margin-top: 4pt; }
+  .contact a[data-print]::after { content: ": " attr(data-print); }
+  .contact .resume, .contact .icon { display: none; }
+  a { color: inherit; text-decoration: none; }
+  main { padding: 0; }
+  .measure { max-width: none; }
+  h2 { margin: 14pt 0 4pt; font-size: 13pt; break-after: avoid; }
+  .entry { padding: 6pt 0; break-inside: avoid; }
+  .entry.with-fig { display: block; }
+  .entry h3 { font-size: 11pt; margin-bottom: 2pt; }
+  .intro { display: none; }
+  .colophon { display: none; }
+}
+</style>
 </head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
 
-<body class="is-preload">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
 
-	<!-- Header -->
-	<section id="header">
-		<header>
-			<span class="image avatar"><img src="images/profile_photo.jpg" alt="Headshot of Danny Collinson" /></span>
-			<h1 id="logo"><a href="#">Danny Collinson</a></h1>
-			<p>
-				Data Science, AI, and Engineering
-				<br>Data Engineer at Nationwide
-				<br>Co-Founder of Mavira AI
-				<br>Caltech CNS 2024
-			</p>
-		</header>
-		<nav id="nav">
-			<ul>
-				<li><a href="#one" class="active">About Me</a></li>
-				<li><a href="#two">Experience</a></li>
-				<li><a href="#education">Education</a></li>
-				<li><a href="#three">Skills</a></li>
-				<li><a href="#four">Projects</a></li>
-			</ul>
-		</nav>
-		<footer>
-			<ul class="icons">
-				<li><a href="https://www.linkedin.com/in/danny-collinson" class="icon brands fa-linkedin"><span
-							class="label">LinkedIn</span></a></li>
-				<li><a href="https://github.com/dannycollinson" class="icon brands fa-github"><span
-							class="label">GitHub</span></a></li>
-				<li><a href="mailto: dannycollinson12@gmail.com" class="icon solid fa-envelope"><span
-							class="label">Email</span></a></li>
-				<li><a href="assets/Danny_Collinson-resume.pdf" class="icon solid fa-file"><span
-							class="label">Resume</span></a></li>
-			</ul>
-		</footer>
-	</section>
+<div class="layout">
+  <aside class="sidebar">
+    <div>
+      <img class="portrait" src="images/profile_photo.webp" width="84" height="84" alt="Headshot of Danny Collinson">
+      <h1>Danny Collinson</h1>
+      <p class="tagline">Data Science, AI, and Engineering</p>
+      <ul class="roles">
+        <li>Data Engineer, Nationwide</li>
+        <li>Co-Founder &amp; CTO, Mavira AI</li>
+        <li>Caltech CNS ’24</li>
+      </ul>
+    </div>
 
-	<!-- Wrapper -->
-	<div id="wrapper">
+    <nav class="toc" aria-label="Sections">
+      <p class="label sc">Contents</p>
+      <ol>
+        <li><a href="#about"><span class="n">1</span>About</a></li>
+        <li><a href="#experience"><span class="n">2</span>Experience</a></li>
+        <li><a href="#education"><span class="n">3</span>Education</a></li>
+        <li><a href="#skills"><span class="n">4</span>Skills</a></li>
+        <li><a href="#projects"><span class="n">5</span>Projects</a></li>
+      </ol>
+    </nav>
 
-		<!-- Main -->
-		<div id="main">
+    <ul class="contact">
+      <li><a href="https://www.linkedin.com/in/danny-collinson" data-print="linkedin.com/in/danny-collinson"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      <li><a href="https://github.com/dannycollinson" data-print="github.com/dannycollinson"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+      <li><a href="mailto:dannycollinson12@gmail.com" data-print="dannycollinson12@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+      <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Résumé (PDF)</a></li>
+    </ul>
 
-			<!-- One -->
-			<section id="one">
-				<div class="image main" data-position="center">
-					<img src="images/linkedin_banner.jpg"
-						alt="AI-generated image representing some of Danny Collinson's interests in machine learning and biology." />
-				</div>
-				<div class="container">
-					<header class="major">
-						<h2>Danny Collinson</h2>
-					</header>
-					<p>
-						Data Engineer at Nationwide and Caltech graduate with six years of experience building data and
-						machine learning solutions in academic and industry settings. Skilled at developing pipelines
-						for processing and analyzing large datasets across insurance, biological, geospatial, and
-						astrophysics applications, I am also experienced in applying advanced machine learning
-						techniques, including state-of-the-art vision and language models. As co-founder of a pre-seed
-						AI startup, I designed and engineered our machine learning models, data pipelines, databases,
-						and underlying infrastructure. I have significant experience developing statistical models to
-						extract insights from complex datasets, including teaching graduate students at Caltech. With a
-						diverse set of experiences, a deep skill set, and unmatched determination, I am equipped to have
-						a major impact on any team.
-					</p>
-				</div>
-			</section>
+    <button class="theme-toggle" type="button">
+      <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <span class="theme-label">Light</span>
+    </button>
+  </aside>
 
-			<!-- Two -->
-			<section id="two">
-				<div class="container">
-					<h3>Experience</h3>
-					<p>From research labs at Caltech to industry roles at Recursion and Nationwide and co-founding a
-						startup, I have worked across both academia and industry. My diverse experiences have given me a
-						strong skillset and background to draw from, enabling me to rapidly integrate and contribute
-						value to any team.</p>
-					<div class="features">
-						<article>
-							<div class="inner">
-								<h4>Data Engineer at Nationwide</h4>
-								<p>January 2026 - Present
-									<br><br>
-									&bull;&ThickSpace;Primary data engineer on three projects spanning geospatial hail
-									monitoring and weather alerts, feature engineering for Property and Casualty ML
-									models, and complex entity resolution for large contact datasets
-									<br>&bull;&ThickSpace;Developed new documentation methods for tracking and
-									communicating important project info for both project team members and external
-									stakeholders that is being adopted by the larger data engineering team
-								</p>
-								<h4>Data Scientist at Nationwide</h4>
-								<p>April 2025 - December 2025
-									<br><br>
-									&bull;&ThickSpace;Developed a machine learning model to predict customer
-									responsiveness to alerts from a smart home device that is expected to save the
-									company millions of dollars in prevented property claims
-									<br>&bull;&ThickSpace;Implemented a geospatial data engineering pipeline responsible
-									for evaluating the efficacy of the company's hail notification system, which is
-									expected to prevent millions of dollars in auto claims
-									<br>&bull;&ThickSpace;Engineered a Python package with utilities for common data
-									science tasks, interacting with AWS, and more, making everyday workflows more
-									efficient
-								</p>
-							</div>
-						</article>
-						<article>
-							<div class="inner">
-								<h4>Co-Founder and CTO at Mavira AI</h4>
-								<p>October 2025 - Present
-									<br><br>
-									&bull;&ThickSpace;Co-founder and CTO for pre-seed AI startup for personalized and
-									sustainable fashion recommendations
-									<br>&bull;&ThickSpace;Transformed a business idea into reality by designing data
-									pipelines, ML training and inference frameworks, and PostgreSQL databases, all
-									custom-built to develop models using PyTorch locally and on Google Cloud and serve
-									them to the production website
-								</p>
-							</div>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/bebi_screenshot.png"
-									alt="A screenshot from the class that Danny Collinson was a TA for" /></a>
-							<div class="inner">
-								<h4>Teaching Assistant for Professor Justin Bois</h4>
-								<p>September 2023 - December 2023
-									<br><br>
-									&bull;&ThickSpace;Instructed 85 students in the graduate-level course Introduction
-									to Data Analysis in
-									the Biological Sciences, developing their skills in statistical modeling, numerical
-									optimization, data visualization, and exploratory data analysis in Python
-								</p>
-							</div>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/fm_cell.jpg"
-									alt="A fluorescence microscopy image like those Danny Collinson worked on at Recursion" /></a>
-							<div class="inner">
-								<h4>Data Science Intern at Recursion Pharmaceuticals</h4>
-								<p>June 2023 - September 2023
-									<br><br>
-									&bull;&ThickSpace;Developed 2 new statistical metrics for analysis of large
-									experimental datasets that were used to improve model performance
-									<br>&bull;&ThickSpace;Implemented advanced machine learning techniques in PyTorch to
-									improve data processing efficiency and reduce costs
-									<br>&bull;&ThickSpace;Deployed monitoring tools to the data science and QA teams in
-									collaboration with a 20-person cross-functional team, ensuring data integrity for
-									downstream processing and models
-									<br>&bull;&ThickSpace;Listed as an inventor on Recursion's patent application
-									<em>Systems and Methods for Generating Screening Maps Using Intron-Targeted
-										Controls</em>
-								</p>
-							</div>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/fm_cell_array.jpg"
-									alt="A group of cells under fluorescence microscopy similar to those worked on by Danny Collinson" /></a>
-							<div class="inner">
-								<h4>Computational Biology Researcher with the Parker Lab at Caltech</h4>
-								<p>May 2022 - September 2022
-									<br><br>
-									&bull;&ThickSpace;Built data pipeline leveraging deep learning and statistical
-									modeling to accelerate image processing speed by a factor of 100
-									<br>&bull;&ThickSpace;Automated microscopy analysis and increased measurement
-									accuracy by an estimated 10% for an upcoming publication
-								</p>
-							</div>
-						</article>
-						<article>
-							<a href="#" class="image"><img src="images/space.jpg"
-									alt="An image of a galaxy containing ULXs like the ones Danny Collinson studied" /></a>
-							<div class="inner">
-								<h4>Computational Astrophysics Research Fellow with the Harrison Lab at Caltech</h4>
-								<p>May 2020 - January 2021
-									<br><br>
-									&bull;&ThickSpace;Implemented statistical analysis methods using common data science
-									tools including Python, NumPy, pandas, SciPy, and Jupyter notebooks on HPC clusters
-									to perform source classification and deliver insights from large datasets
-									<br>&bull;&ThickSpace;Initiated development of an end-to-end data pipeline for
-									automated data processing and classification, improving processing speed and
-									efficiency in handling large datasets and decision-making
-								</p>
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
+  <main id="content">
+    <div class="measure">
 
-			<!-- Education -->
-			<section id="education">
-				<div class="container">
-					<h3>Education</h3>
-					<div class="features">
-						<article>
-							<div class="inner">
-								<h4>Bachelor of Science in Computation and Neural Systems (AI + Neuro) at Caltech</h4>
-								<p>September 2019 - June 2024</p>
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
+      <section id="about">
+        <div class="abstract">
+          <p class="label sc">Abstract</p>
+          <p class="lede">Data engineer at Nationwide and co-founder of Mavira&nbsp;AI, building data and machine learning systems across insurance, biology, geospatial, and astrophysics.</p>
+        </div>
+        <h2><span class="n">1</span>About</h2>
+        <p>Data Engineer at Nationwide and Caltech graduate with six years of experience building data and machine learning solutions in academic and industry settings. Skilled at developing pipelines for processing and analyzing large datasets across insurance, biological, geospatial, and astrophysics applications, I am also experienced in applying advanced machine learning techniques, including state-of-the-art vision and language models. As co-founder of a pre-seed AI startup, I designed and engineered our machine learning models, data pipelines, databases, and underlying infrastructure. I have significant experience developing statistical models to extract insights from complex datasets, including teaching graduate students at Caltech. With a diverse set of experiences, a deep skill set, and unmatched determination, I am equipped to have a major impact on any team.</p>
+      </section>
 
-			<!-- Three -->
-			<section id="three">
-				<div class="container">
-					<h3>Skills</h3>
-					<p>With a wide variety of experiences to draw from, I have worked extensively with the core data
-						science stack while also being exposed to a many of the technologies used across industry.</p>
-					<ul class="feature-icons">
-						<li class="icon solid fa-cogs">PyTorch, scikit-learn: Advanced</li>
-						<li class="icon solid fa-th">NumPy, pandas, SciPy: Advanced</li>
-						<li class="icon solid fa-palette">Matplotlib, Bokeh, Jupyter: Advanced</li>
-						<li class="icon solid fa-laptop-code">SQL, git, GitHub, Bash, Linux: Proficient</li>
-						<li class="icon solid fa-cloud">AWS, GCP, Docker, Slurm: Intermediate</li>
-						<li class="icon solid fa-plus">Shell scripts, MCMC, APIs: Intermediate</li>
-						<li class="icon solid fa-list-ul">LLMs, Computer Vision, Deep Learning</li>
-						<li class="icon solid fa-cubes">Statistical modeling, large datasets, Bayesian methods</li>
-					</ul>
-				</div>
-			</section>
+      <section id="experience">
+        <h2><span class="n">2</span>Experience</h2>
+        <p class="intro">From research labs at Caltech to industry roles at Recursion and Nationwide and co-founding a startup, I have worked across both academia and industry. My diverse experiences have given me a strong skillset and background to draw from, enabling me to rapidly integrate and contribute value to any team.</p>
 
-			<!-- Four -->
-			<section id="four">
-				<div class="container">
-					<h3>Projects</h3>
-					<p></p>
-					<div class="features">
-						<article>
-							<a href="#" class="image"><img src="images/iss.jpg"
-									alt="A picture of the ISS, which houses the instruments that collected the data that Danny Collinson used for this project" /></a>
-							<div class="inner">
-								<h4>Temperature Prediction from GIS Spectra | Project Lead</h4>
-								<p>September 2023 - December 2023
-									<br><br>
-									&bull;&ThickSpace;Led team of 3 in ML project to predict surface temperatures from
-									spectral data, achieving error of less than 1 C
-									<br>&bull;&ThickSpace;Created a new ML dataset from raw NASA data in collaboration
-									with JPL scientists to study of novel research questions
-									<br>&bull;&ThickSpace;Built model training and testing frameworks and designed
-									CNN-based model architectures alongside Professor Katie Bouman for use with
-									autoencoder-generated embeddings to deliver accurate predictions
-								</p>
-							</div>
-						</article>
-						<article>
-							<a class="image"><img src="images/chest_xray.jpg"
-									alt="A chest x-ray like the ones Danny Collinson worked on in this project" /></a>
-							<div class="inner">
-								<h4>CheXpert Machine Learning Competition</h4>
-								<p>March 2023 - June 2023
-									<br><br>
-									&bull;&ThickSpace;Orchestrated training of multi-GPU PyTorch models on HPC clusters
-									using Slurm Bash scripts to enable powerful classifiers
-									<br>&bull;&ThickSpace;Developed a pipeline to process over 224k chest x-rays, adding
-									augmentations to further improve model diagnosis accuracy
-									<br>&bull;&ThickSpace;Placed 3rd as a solo contestant competing against teams of 5
-									in Caltech's annual machine learning competition
-								</p>
-							</div>
-						</article>
-					</div>
-				</div>
-			</section>
+        <article class="entry">
+          <h3>Nationwide</h3>
+          <div class="role">
+            <p class="role-line"><span class="role-title">Data Engineer</span><span class="date">Jan 2026 – Present</span></p>
+            <ul>
+              <li>Primary data engineer on three projects spanning geospatial hail monitoring and weather alerts, feature engineering for Property and Casualty ML models, and complex entity resolution for large contact datasets</li>
+              <li>Developed new documentation methods for tracking and communicating important project info for both project team members and external stakeholders that is being adopted by the larger data engineering team</li>
+            </ul>
+          </div>
+          <div class="role">
+            <p class="role-line"><span class="role-title">Data Scientist</span><span class="date">Apr 2025 – Dec 2025</span></p>
+            <ul>
+              <li>Developed a machine learning model to predict customer responsiveness to alerts from a smart home device that is expected to save the company millions of dollars in prevented property claims</li>
+              <li>Implemented a geospatial data engineering pipeline responsible for evaluating the efficacy of the company’s hail notification system, which is expected to prevent millions of dollars in auto claims</li>
+              <li>Engineered a Python package with utilities for common data science tasks, interacting with AWS, and more, making everyday workflows more efficient</li>
+            </ul>
+          </div>
+        </article>
 
-		</div>
+        <article class="entry">
+          <h3>Mavira AI</h3>
+          <div class="role">
+            <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
+            <ul>
+              <li>Co-founder and CTO for pre-seed AI startup for personalized and sustainable fashion recommendations</li>
+              <li>Transformed a business idea into reality by designing data pipelines, ML training and inference frameworks, and PostgreSQL databases, all custom-built to develop models using PyTorch locally and on Google Cloud and serve them to the production website</li>
+            </ul>
+          </div>
+        </article>
 
-		<!-- Footer -->
-		<section id="footer">
-			<div class="container">
-				<ul class="copyright">
-					<li>&copy; Danny Collinson. All rights reserved.</li>
-					<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					<li>Photos via <a href="https://unsplash.com/@nci">NCI</a> and <a
-							href="https://unsplash.com/@nasa">NASA</a></li>
-				</ul>
-			</div>
-		</section>
-	</div>
+        <article class="entry with-fig">
+          <div>
+            <h3>Caltech <span class="org-sub">· Professor Justin Bois</span></h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Teaching Assistant</span><span class="date">Sep 2023 – Dec 2023</span></p>
+              <ul>
+                <li>Instructed 85 students in the graduate-level course Introduction to Data Analysis in the Biological Sciences, developing their skills in statistical modeling, numerical optimization, data visualization, and exploratory data analysis in Python</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img class="top bright" src="images/bebi_screenshot.webp" width="723" height="881" loading="lazy" alt="A screenshot from the course Danny Collinson was a TA for">
+            <figcaption><b>Fig. 1.</b> Course notes from Introduction to Data Analysis in the Biological Sciences.</figcaption>
+          </figure>
+        </article>
 
-	<!-- Scripts -->
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.scrollex.min.js"></script>
-	<script src="assets/js/jquery.scrolly.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
+        <article class="entry with-fig">
+          <div>
+            <h3>Recursion Pharmaceuticals</h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Data Science Intern</span><span class="date">Jun 2023 – Sep 2023</span></p>
+              <ul>
+                <li>Developed 2 new statistical metrics for analysis of large experimental datasets that were used to improve model performance</li>
+                <li>Implemented advanced machine learning techniques in PyTorch to improve data processing efficiency and reduce costs</li>
+                <li>Deployed monitoring tools to the data science and QA teams in collaboration with a 20-person cross-functional team, ensuring data integrity for downstream processing and models</li>
+                <li>Listed as an inventor on Recursion’s patent application <em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img src="images/fm_cell.webp" width="800" height="800" loading="lazy" alt="A fluorescence microscopy image like those Danny Collinson worked on at Recursion">
+            <figcaption><b>Fig. 2.</b> A fluorescence microscopy image of the kind analyzed at Recursion.</figcaption>
+          </figure>
+        </article>
 
+        <article class="entry with-fig">
+          <div>
+            <h3>Caltech <span class="org-sub">· Parker Lab</span></h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Computational Biology Researcher</span><span class="date">May 2022 – Sep 2022</span></p>
+              <ul>
+                <li>Built data pipeline leveraging deep learning and statistical modeling to accelerate image processing speed by a factor of 100</li>
+                <li>Automated microscopy analysis and increased measurement accuracy by an estimated 10% for an upcoming publication</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img src="images/fm_cell_array.webp" width="800" height="666" loading="lazy" alt="A group of cells under fluorescence microscopy similar to those worked on by Danny Collinson">
+            <figcaption><b>Fig. 3.</b> Cells under fluorescence microscopy.</figcaption>
+          </figure>
+        </article>
+
+        <article class="entry with-fig">
+          <div>
+            <h3>Caltech <span class="org-sub">· Harrison Lab</span></h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Computational Astrophysics Research Fellow</span><span class="date">May 2020 – Jan 2021</span></p>
+              <ul>
+                <li>Implemented statistical analysis methods using common data science tools including Python, NumPy, pandas, SciPy, and Jupyter notebooks on HPC clusters to perform source classification and deliver insights from large datasets</li>
+                <li>Initiated development of an end-to-end data pipeline for automated data processing and classification, improving processing speed and efficiency in handling large datasets and decision-making</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img src="images/space.webp" width="800" height="862" loading="lazy" alt="An image of a galaxy containing ULXs like the ones Danny Collinson studied">
+            <figcaption><b>Fig. 4.</b> A galaxy hosting ultraluminous X-ray sources (ULXs).</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section id="education">
+        <h2><span class="n">3</span>Education</h2>
+        <div class="edu">
+          <p><span class="deg">B.S., Computation and Neural Systems</span> (AI + Neuro)<br><span class="school">California Institute of Technology</span></p>
+          <p class="date">Sep 2019 – Jun 2024</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2><span class="n">4</span>Skills</h2>
+        <p class="intro">With a wide variety of experiences to draw from, I have worked extensively with the core data science stack while also being exposed to many of the technologies used across industry.</p>
+        <figure class="tbl">
+          <figcaption><b>Table 1.</b> Technical skills by area.</figcaption>
+          <table>
+            <thead><tr><th scope="col">Area</th><th scope="col">Tools &amp; methods</th><th scope="col">Level</th></tr></thead>
+            <tbody>
+              <tr><td>Machine learning</td><td>PyTorch, scikit-learn</td><td>Advanced</td></tr>
+              <tr><td>Scientific computing</td><td>NumPy, pandas, SciPy</td><td>Advanced</td></tr>
+              <tr><td>Visualization</td><td>Matplotlib, Bokeh, Jupyter</td><td>Advanced</td></tr>
+              <tr><td>Software &amp; data</td><td>SQL, git, GitHub, Bash, Linux</td><td>Proficient</td></tr>
+              <tr><td>Cloud &amp; HPC</td><td>AWS, GCP, Docker, Slurm</td><td>Intermediate</td></tr>
+              <tr><td>Tooling</td><td>Shell scripts, MCMC, APIs</td><td>Intermediate</td></tr>
+              <tr><td>AI</td><td>LLMs, computer vision, deep learning</td><td>—</td></tr>
+              <tr><td>Statistics</td><td>Statistical modeling, large datasets, Bayesian methods</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section id="projects">
+        <h2><span class="n">5</span>Projects</h2>
+
+        <article class="entry with-fig">
+          <div>
+            <h3>Temperature Prediction from GIS Spectra</h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Project Lead</span><span class="date">Sep 2023 – Dec 2023</span></p>
+              <ul>
+                <li>Led team of 3 in ML project to predict surface temperatures from spectral data, achieving error of less than 1&nbsp;°C</li>
+                <li>Created a new ML dataset from raw NASA data in collaboration with JPL scientists to study novel research questions</li>
+                <li>Built model training and testing frameworks and designed CNN-based model architectures alongside Professor Katie Bouman for use with autoencoder-generated embeddings to deliver accurate predictions</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img src="images/iss.webp" width="800" height="600" loading="lazy" alt="The ISS, which houses the instruments that collected the data used in this project">
+            <figcaption><b>Fig. 5.</b> The ISS, home to the instrument that collected the project’s data.</figcaption>
+          </figure>
+        </article>
+
+        <article class="entry with-fig">
+          <div>
+            <h3>CheXpert Machine Learning Competition</h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Solo entrant</span><span class="date">Mar 2023 – Jun 2023</span></p>
+              <ul>
+                <li>Orchestrated training of multi-GPU PyTorch models on HPC clusters using Slurm Bash scripts to enable powerful classifiers</li>
+                <li>Developed a pipeline to process over 224k chest x-rays, adding augmentations to further improve model diagnosis accuracy</li>
+                <li>Placed 3rd as a solo contestant competing against teams of 5 in Caltech’s annual machine learning competition</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="fig">
+            <img src="images/chest_xray.webp" width="800" height="816" loading="lazy" alt="A chest x-ray like the ones used in this project">
+            <figcaption><b>Fig. 6.</b> A chest x-ray of the kind in the CheXpert dataset.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <footer class="colophon">
+        <p>© Danny Collinson. Set in Newsreader. Photos via <a href="https://unsplash.com/@nci">NCI</a> and <a href="https://unsplash.com/@nasa">NASA</a> on Unsplash.</p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.querySelector(".theme-toggle");
+  const label = btn.querySelector(".theme-label");
+  const sync = () => {
+    const dark = root.dataset.theme === "dark";
+    label.textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    sync();
+  });
+  sync();
+
+  const links = [...document.querySelectorAll(".toc a")];
+  const byId = new Map(links.map(a => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach(a => a.removeAttribute("aria-current"));
+      byId.get(e.target.id)?.setAttribute("aria-current", "true");
+    }
+  }, { rootMargin: "-25% 0px -70% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+})();
+</script>
 </body>
-
 </html>
