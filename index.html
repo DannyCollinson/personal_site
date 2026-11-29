@@ -29,9 +29,11 @@
   --ink: #221f1a;
   --ink-2: #4f493f;
   --ink-3: #6f685b;
-  --rule: #d9d1c1;
-  --accent: #b23a26;
-  --margin: #dc9a8a;
+  --rule: #b3c3d6;     /* faint blue, like ruled notebook paper */
+  --accent: #b23a26;   /* red pen: numbers, markers, labels */
+  --blue: #34506e;     /* blue ink: italic labels, links */
+  --tint: #e7e4dd;
+  --margin: #e0806b;
   --fig-filter: none;
 }
 [data-theme="dark"] {
@@ -40,9 +42,11 @@
   --ink: #ebe4d6;
   --ink-2: #bdb5a5;
   --ink-3: #958c7c;
-  --rule: #34302a;
-  --accent: #e8765c;
-  --margin: #6e3326;
+  --rule: #3a4452;
+  --accent: #ec7a5f;
+  --blue: #7c98b8;
+  --tint: #242320;
+  --margin: #a8483a;
   --fig-filter: brightness(.88);
 }
 
@@ -107,14 +111,14 @@ a:hover { text-decoration-thickness: 2px; }
   margin-bottom: 1.25rem;
   filter: var(--fig-filter);
 }
-.sidebar h1 {
+.sidebar .name {
   font-size: 2rem;
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: -.01em;
   margin: 0 0 .35rem;
 }
-.tagline { font-style: italic; color: var(--ink-2); margin: 0 0 .9rem; line-height: 1.35; }
+.tagline { font-style: italic; color: var(--blue); margin: 0 0 .9rem; line-height: 1.35; }
 .roles { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
 
 .label { margin: 0 0 .5rem; color: var(--ink-3); font-size: 1rem; }
@@ -127,17 +131,16 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink-2);
   text-decoration: none;
 }
-.toc .n { width: 1ch; font-variant-numeric: lining-nums; color: var(--ink-3); }
+.toc .n { width: 1ch; font-variant-numeric: lining-nums; color: var(--accent); opacity: .65; }
 .toc a:hover { color: var(--ink); }
 .toc a[aria-current] { color: var(--ink); }
-.toc a[aria-current] .n { color: var(--accent); }
+.toc a[aria-current] .n { opacity: 1; }
 .toc a[aria-current]::after { content: "←"; color: var(--accent); font-size: .9em; }
 
 .contact { list-style: none; margin: 0; padding: 0; font-size: 1rem; }
-.contact a { display: inline-flex; align-items: center; gap: .6rem; padding: .15rem 0; color: var(--ink-2); text-decoration: none; }
-.contact a:hover { color: var(--accent); }
-.contact .icon { width: .95em; height: .95em; color: var(--ink-3); }
-.contact a:hover .icon { color: var(--accent); }
+.contact a { display: inline-flex; align-items: center; gap: .6rem; padding: .15rem 0; color: var(--blue); text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+.contact .icon { width: .95em; height: .95em; color: var(--accent); }
 
 .theme-toggle {
   margin-top: auto;
@@ -159,12 +162,39 @@ main { padding: 4rem 3.5rem 6rem 4.5rem; }
 .measure { max-width: 42rem; }
 section { scroll-margin-top: 2rem; }
 
-.abstract { margin: 0 0 4rem; padding: 0 1.5rem; }
-.abstract .label { text-align: center; color: var(--accent); margin-bottom: .75rem; }
+/* paper-style title block */
+.titleblock { text-align: center; margin: 0 0 2.75rem; }
+.titleblock h1 {
+  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  margin: 0 0 .9rem;
+  text-wrap: balance;
+}
+.titleblock h1 .subtitle { display: block; font-size: .78em; font-weight: 400; margin-top: .2rem; }
+sup { line-height: 0; }
+.titleblock h1 sup { color: var(--accent); font-size: .4em; font-weight: 400; font-variant-numeric: lining-nums; letter-spacing: .02em; margin-left: .1em; }
+.affil sup { color: var(--accent); font-size: .6em; font-variant-numeric: lining-nums; }
+.affil sup { margin: 0 .15em 0 0; }
+.affil {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.4rem;
+  font-size: 1rem; font-style: italic; color: var(--blue);
+}
+
+.abstract { margin: 0 0 4.5rem; padding: 1.6rem 2.25rem 2rem; background: var(--tint); border-radius: 3px; }
+.abstract .label {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 1.45rem; font-weight: 600; letter-spacing: .12em;
+  color: var(--accent);
+  margin: 0 0 .9rem;
+}
+.abstract .label::before, .abstract .label::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
 .abstract p.lede {
   margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.4;
+  font-size: 1.45rem;
+  line-height: 1.42;
   font-weight: 400;
   text-align: center;
   text-wrap: balance;
@@ -175,9 +205,16 @@ h2 {
   font-size: 1.65rem;
   line-height: 1.2;
   font-weight: 600;
-  margin: 4.5rem 0 1rem;
+  margin: 0 0 1rem;
 }
-#about h2 { margin-top: 0; }
+/* section divider: a single red bar, in the sidebar's margin-line color */
+main section + section { position: relative; margin-top: 4rem; padding-top: 3.25rem; }
+main section + section::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--margin);
+}
 h2 .n { font-variant-numeric: lining-nums; color: var(--accent); font-weight: 500; }
 p { margin: 0 0 1rem; }
 .intro { color: var(--ink-2); }
@@ -199,11 +236,11 @@ p { margin: 0 0 1rem; }
   gap: 0 1rem;
   margin: 0 0 .35rem;
 }
-.role-title { font-style: italic; }
+.role-title { font-style: italic; color: var(--blue); }
 .date { color: var(--ink-3); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .entry ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
 .entry li { margin: .3rem 0; padding-left: .15rem; }
-.entry li::marker { color: var(--ink-3); }
+.entry li::marker { color: var(--accent); }
 
 figure { margin: 0; }
 .fig { margin-top: .4rem; }
@@ -216,7 +253,7 @@ figure { margin: 0; }
 .fig img.top { object-position: top; }
 [data-theme="dark"] .fig img.bright { filter: brightness(.78); }
 .fig figcaption, .tbl figcaption { font-size: .85rem; line-height: 1.4; color: var(--ink-2); margin-top: .55rem; }
-.fig figcaption b, .tbl figcaption b { color: var(--ink); font-weight: 600; }
+.fig figcaption b, .tbl figcaption b { color: var(--accent); font-weight: 600; }
 
 /* education */
 .edu { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; padding-top: .5rem; }
@@ -239,7 +276,7 @@ thead th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--in
 td { padding: .45rem .75rem; vertical-align: top; color: var(--ink-2); }
 th:first-child, td:first-child { padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; white-space: nowrap; }
-td:first-child { color: var(--ink); font-style: italic; }
+td:first-child { color: var(--blue); font-style: italic; }
 tbody tr:first-child td { padding-top: .65rem; }
 tbody tr:last-child td { padding-bottom: .65rem; }
 
@@ -260,10 +297,15 @@ tbody tr:last-child td { padding-bottom: .65rem; }
   .toc a[aria-current]::after { content: none; }
   .contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .theme-toggle { position: absolute; top: 2.5rem; right: 1.25rem; margin: 0; }
+  /* the title block directly below repeats these on small screens */
+  .sidebar .name, .tagline, .roles { display: none; }
   main { padding: 2.5rem 1.25rem 5rem; }
-  .abstract { padding: 0; margin-bottom: 3rem; }
-  .abstract p.lede { font-size: 1.3rem; }
-  h2 { margin-top: 3.5rem; }
+  .titleblock h1 { font-size: 2rem; }
+  .affil { flex-direction: column; gap: 0; }
+  .abstract { padding: 1.25rem 1.25rem 1.5rem; margin-bottom: 3rem; }
+  .abstract .label { font-size: 1.25rem; }
+  .abstract p.lede { font-size: 1.25rem; }
+  main section + section { margin-top: 3rem; padding-top: 2.5rem; }
   .entry.with-fig { grid-template-columns: 1fr; }
   .fig { max-width: 300px; margin-top: 1.25rem; }
   td, th { padding-left: .4rem; padding-right: .4rem; }
@@ -273,21 +315,25 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 @media print {
   :root, [data-theme="dark"] {
     color-scheme: light;
-    --paper: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --accent: #000; --fig-filter: none;
+    --paper: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #bbb; --accent: #000; --blue: #000; --tint: transparent; --fig-filter: none;
   }
   @page { margin: 14mm 16mm; }
   body { font-size: 10.5pt; line-height: 1.4; }
   .layout { display: block; max-width: none; }
-  .sidebar { position: static; height: auto; overflow: visible; padding: 0 0 10pt; gap: 6pt; display: block; }
-  .sidebar::after, .toc, .theme-toggle, .skip, .portrait, .fig, .abstract { display: none; }
-  .sidebar h1 { font-size: 20pt; }
-  .roles { display: none; }
+  .sidebar { position: static; height: auto; overflow: visible; padding: 0 0 4pt; gap: 6pt; display: block; }
+  .sidebar::after, .toc, .theme-toggle, .skip, .portrait, .fig, .abstract, .titleblock h1, .affil sup, .roles { display: none; }
+  .sidebar .name { display: block; font-size: 20pt; }
+  .tagline { display: block; margin: 0; color: var(--ink-2); }
+  .titleblock { text-align: left; margin: 0 0 4pt; }
+  .affil { justify-content: flex-start; flex-direction: row; gap: 0 12pt; font-size: 10pt; }
   .contact { display: flex; flex-wrap: wrap; gap: 0 14pt; margin-top: 4pt; }
   .contact a[data-print]::after { content: ": " attr(data-print); }
   .contact .resume, .contact .icon { display: none; }
   a { color: inherit; text-decoration: none; }
   main { padding: 0; }
   .measure { max-width: none; }
+  main section + section { margin: 0; padding: 0; }
+  main section + section::before { display: none; }
   h2 { margin: 14pt 0 4pt; font-size: 13pt; break-after: avoid; }
   .entry { padding: 6pt 0; break-inside: avoid; }
   .entry.with-fig { display: block; }
@@ -313,7 +359,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
   <aside class="sidebar">
     <div>
       <img class="portrait" src="images/profile_photo.webp" width="84" height="84" alt="Headshot of Danny Collinson">
-      <h1>Danny Collinson</h1>
+      <p class="name">Danny Collinson</p>
       <p class="tagline">Data Science, AI, and Engineering</p>
       <ul class="roles">
         <li>Data Engineer, Nationwide</li>
@@ -336,7 +382,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
     <ul class="contact">
       <li><a href="https://www.linkedin.com/in/danny-collinson" data-print="linkedin.com/in/danny-collinson"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
       <li><a href="https://github.com/dannycollinson" data-print="github.com/dannycollinson"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-      <li><a href="mailto:dannycollinson12@gmail.com" data-print="dannycollinson12@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+      <li><a href="mailto:danny@dannycollinson.com" data-print="danny@dannycollinson.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
       <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Résumé (PDF)</a></li>
     </ul>
 
@@ -349,6 +395,15 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 
   <main id="content">
     <div class="measure">
+
+      <header class="titleblock">
+        <h1>Danny Collinson<sup>1,2,3</sup>:<span class="subtitle"> Data Science, AI, and Engineering</span></h1>
+        <ul class="affil">
+          <li><sup>1</sup>Data Engineer, Nationwide</li>
+          <li><sup>2</sup>Co-Founder &amp; CTO, Mavira AI</li>
+          <li><sup>3</sup>Caltech CNS ’24</li>
+        </ul>
+      </header>
 
       <section id="about">
         <div class="abstract">
