@@ -67,6 +67,13 @@ body {
 }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .82em; }
+/* links in names, headings and affiliations keep their text color; only the underline marks them */
+.affil a, .entry h3 a, .edu a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.affil a:hover, .entry h3 a:hover, .edu a:hover { text-decoration-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--paper); padding: .5rem 1rem; }
@@ -399,9 +406,9 @@ tbody tr:last-child td { padding-bottom: .65rem; }
       <header class="titleblock">
         <h1>Danny Collinson<sup>1,2,3</sup>:<span class="subtitle"> Data Science, AI, and Engineering</span></h1>
         <ul class="affil">
-          <li><sup>1</sup>Data Engineer, Nationwide</li>
-          <li><sup>2</sup>Co-Founder &amp; CTO, Mavira AI</li>
-          <li><sup>3</sup>Caltech CNS ’24</li>
+          <li><sup>1</sup>Data Engineer, <a href="https://www.nationwide.com">Nationwide</a></li>
+          <li><sup>2</sup>Co-Founder &amp; CTO, <a href="https://maviraai.com">Mavira AI</a></li>
+          <li><sup>3</sup><a href="https://www.caltech.edu">Caltech</a> <a href="https://www.bbe.caltech.edu/academics/cns">CNS</a> ’24</li>
         </ul>
       </header>
 
@@ -419,7 +426,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
         <p class="intro">From research labs at Caltech to industry roles at Recursion and Nationwide and co-founding a startup, I have worked across both academia and industry. My diverse experiences have given me a strong skillset and background to draw from, enabling me to rapidly integrate and contribute value to any team.</p>
 
         <article class="entry">
-          <h3>Nationwide</h3>
+          <h3><a href="https://www.nationwide.com">Nationwide</a></h3>
           <div class="role">
             <p class="role-line"><span class="role-title">Data Engineer</span><span class="date">Jan 2026 – Present</span></p>
             <ul>
@@ -438,7 +445,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
         </article>
 
         <article class="entry">
-          <h3>Mavira AI</h3>
+          <h3><a href="https://maviraai.com">Mavira AI</a></h3>
           <div class="role">
             <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
             <ul>
@@ -454,7 +461,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <div class="role">
               <p class="role-line"><span class="role-title">Teaching Assistant</span><span class="date">Sep 2023 – Dec 2023</span></p>
               <ul>
-                <li>Instructed 85 students in the graduate-level course Introduction to Data Analysis in the Biological Sciences, developing their skills in statistical modeling, numerical optimization, data visualization, and exploratory data analysis in Python</li>
+                <li>Instructed 85 students in the graduate-level course <a href="https://bebi103a.github.io">Introduction to Data Analysis in the Biological Sciences</a>, developing their skills in statistical modeling, numerical optimization, data visualization, and exploratory data analysis in Python</li>
               </ul>
             </div>
           </div>
@@ -466,14 +473,14 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 
         <article class="entry with-fig">
           <div>
-            <h3>Recursion Pharmaceuticals</h3>
+            <h3><a href="https://www.recursion.com">Recursion Pharmaceuticals</a></h3>
             <div class="role">
               <p class="role-line"><span class="role-title">Data Science Intern</span><span class="date">Jun 2023 – Sep 2023</span></p>
               <ul>
                 <li>Developed 2 new statistical metrics for analysis of large experimental datasets that were used to improve model performance</li>
                 <li>Implemented advanced machine learning techniques in PyTorch to improve data processing efficiency and reduce costs</li>
                 <li>Deployed monitoring tools to the data science and QA teams in collaboration with a 20-person cross-functional team, ensuring data integrity for downstream processing and models</li>
-                <li>Listed as an inventor on Recursion’s patent application <em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></li>
+                <li>Listed as an inventor on Recursion’s patent application <a href="https://patents.google.com/patent/US20260171189A1"><em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></a></li>
               </ul>
             </div>
           </div>
@@ -485,12 +492,12 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 
         <article class="entry with-fig">
           <div>
-            <h3>Caltech <span class="org-sub">· Parker Lab</span></h3>
+            <h3>Caltech <span class="org-sub">· <a href="https://www.beetles.caltech.edu/">Parker Lab</a></span></h3>
             <div class="role">
               <p class="role-line"><span class="role-title">Computational Biology Researcher</span><span class="date">May 2022 – Sep 2022</span></p>
               <ul>
                 <li>Built data pipeline leveraging deep learning and statistical modeling to accelerate image processing speed by a factor of 100</li>
-                <li>Automated microscopy analysis and increased measurement accuracy by an estimated 10% for an upcoming publication</li>
+                <li>Automated microscopy analysis and increased measurement accuracy by an estimated 10% for a <a href="https://doi.org/10.1016/j.cell.2025.12.041">publication in <em>Cell</em></a></li>
               </ul>
             </div>
           </div>
@@ -502,7 +509,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 
         <article class="entry with-fig">
           <div>
-            <h3>Caltech <span class="org-sub">· Harrison Lab</span></h3>
+            <h3>Caltech <span class="org-sub">· <a href="https://heag.caltech.edu/">Harrison Lab</a></span></h3>
             <div class="role">
               <p class="role-line"><span class="role-title">Computational Astrophysics Research Fellow</span><span class="date">May 2020 – Jan 2021</span></p>
               <ul>
@@ -521,7 +528,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
       <section id="education">
         <h2><span class="n">3</span>Education</h2>
         <div class="edu">
-          <p><span class="deg">B.S., Computation and Neural Systems</span> (AI + Neuro)<br><span class="school">California Institute of Technology</span></p>
+          <p><span class="deg">B.S., Computation and Neural Systems</span> (AI + Neuro)<br><span class="school"><a href="https://www.caltech.edu">California Institute of Technology</a></span></p>
           <p class="date">Sep 2019 – Jun 2024</p>
         </div>
       </section>
@@ -550,6 +557,18 @@ tbody tr:last-child td { padding-bottom: .65rem; }
       <section id="projects">
         <h2><span class="n">5</span>Projects</h2>
 
+        <article class="entry">
+          <h3><a href="https://github.com/DannyCollinson/pytorch-focalloss">PyTorch Focal Loss</a></h3>
+          <div class="role">
+            <p class="role-line"><span class="role-title">Author and maintainer</span><span class="date">Apr 2025 – Oct 2025</span></p>
+            <ul>
+              <li>Published <a href="https://pypi.org/project/pytorch-focalloss/">pytorch-focalloss</a> on PyPI, an open-source package of PyTorch implementations of binary and multi-class focal loss</li>
+              <li>Designed drop-in replacements for PyTorch’s <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
+              <li>Built benchmarks comparing run time and memory usage against the standard loss functions, along with a demo notebook</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="entry with-fig">
           <div>
             <h3>Temperature Prediction from GIS Spectra</h3>
@@ -558,7 +577,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
               <ul>
                 <li>Led team of 3 in ML project to predict surface temperatures from spectral data, achieving error of less than 1&nbsp;°C</li>
                 <li>Created a new ML dataset from raw NASA data in collaboration with JPL scientists to study novel research questions</li>
-                <li>Built model training and testing frameworks and designed CNN-based model architectures alongside Professor Katie Bouman for use with autoencoder-generated embeddings to deliver accurate predictions</li>
+                <li>Built model training and testing frameworks and designed CNN-based model architectures alongside <a href="https://users.cms.caltech.edu/~klbouman/">Professor Katie Bouman</a> for use with autoencoder-generated embeddings to deliver accurate predictions</li>
               </ul>
             </div>
           </div>
