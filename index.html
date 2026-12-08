@@ -67,6 +67,7 @@ body {
 }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .82em; }
 /* links in names, headings and affiliations keep their text color; only the underline marks them */
 .affil a, .entry h3 a, .edu a {
   color: inherit;
@@ -555,6 +556,18 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 
       <section id="projects">
         <h2><span class="n">5</span>Projects</h2>
+
+        <article class="entry">
+          <h3><a href="https://github.com/DannyCollinson/pytorch-focalloss">PyTorch Focal Loss</a></h3>
+          <div class="role">
+            <p class="role-line"><span class="role-title">Author and maintainer</span><span class="date">Apr 2025 – Oct 2025</span></p>
+            <ul>
+              <li>Published <a href="https://pypi.org/project/pytorch-focalloss/">pytorch-focalloss</a> on PyPI, an open-source package of PyTorch implementations of binary and multi-class focal loss</li>
+              <li>Designed drop-in replacements for PyTorch’s <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
+              <li>Built benchmarks comparing run time and memory usage against the standard loss functions, along with a demo notebook</li>
+            </ul>
+          </div>
+        </article>
 
         <article class="entry with-fig">
           <div>
