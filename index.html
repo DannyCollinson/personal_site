@@ -258,6 +258,7 @@ figure { margin: 0; }
   filter: var(--fig-filter);
 }
 .fig img.top { object-position: top; }
+.fig img.contain { object-fit: contain; }
 [data-theme="dark"] .fig img.bright { filter: brightness(.78); }
 .fig figcaption, .tbl figcaption { font-size: .85rem; line-height: 1.4; color: var(--ink-2); margin-top: .55rem; }
 .fig figcaption b, .tbl figcaption b { color: var(--accent); font-weight: 600; }
@@ -267,6 +268,9 @@ figure { margin: 0; }
 .edu p { margin: 0; }
 .edu .deg { font-weight: 600; }
 .edu .school { color: var(--ink-2); }
+.edu-detail { margin: .9rem 0 0; color: var(--ink-2); }
+.edu-detail + .edu-detail { margin-top: .4rem; }
+.edu-detail .k { font-style: italic; color: var(--blue); }
 
 /* skills table, booktabs-style */
 .tbl { margin: 1.5rem 0 0; }
@@ -298,18 +302,35 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 @media (max-width: 860px) {
   body { font-size: 1.0625rem; }
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: relative; height: auto; overflow: visible; padding: 2.5rem 1.25rem 2rem; gap: 1.5rem; }
+  .sidebar { position: relative; height: auto; overflow: visible; padding: 1.5rem 1.25rem 1rem; gap: .6rem; }
   .sidebar::after { top: auto; left: 0; width: auto; height: 5px; border: 0; border-top: 1px solid var(--margin); border-bottom: 1px solid var(--margin); }
-  .toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .portrait { width: 104px; height: 104px; margin: 0 auto .4rem; }
+  /* contents and links: one line each, centered under the headshot */
+  .toc .label { display: none; }
+  .toc ol, .contact {
+    display: flex; flex-wrap: nowrap; justify-content: center; justify-content: safe center; gap: 0 .6em;
+    overflow-x: auto; scrollbar-width: none;
+    /* scale with the viewport so all five sections fit on one line down to ~320px */
+    font-size: min(.95rem, calc((100vw - 2.5rem) / 24.5)); white-space: nowrap;
+    font-variation-settings: "opsz" 24; /* small sizes otherwise get the wider low-opsz cut */
+  }
+  .contact { gap: 0 1.2em; }
+  .toc ol::-webkit-scrollbar, .contact::-webkit-scrollbar { display: none; }
+  .toc a { gap: .25em; padding: .1rem 0; }
+  .toc .n { width: auto; }
   .toc a[aria-current]::after { content: none; }
-  .contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .theme-toggle { position: absolute; top: 2.5rem; right: 1.25rem; margin: 0; }
+  .contact a { gap: .35rem; padding: .1rem 0; }
+  .contact .pdf { display: none; }
+  .theme-toggle { position: absolute; top: 1.5rem; right: 1.25rem; margin: 0; padding: .45rem; }
+  .theme-label { display: none; }
   /* the title block directly below repeats these on small screens */
   .sidebar .name, .tagline, .roles { display: none; }
-  main { padding: 2.5rem 1.25rem 5rem; }
-  .titleblock h1 { font-size: 2rem; }
-  .affil { flex-direction: column; gap: 0; }
-  .abstract { padding: 1.25rem 1.25rem 1.5rem; margin-bottom: 3rem; }
+  main { padding: 1.75rem 1.25rem 5rem; }
+  .titleblock { margin-bottom: 1.5rem; }
+  .titleblock h1 { font-size: 1.85rem; margin-bottom: .6rem; }
+  .affil { flex-direction: column; gap: 0; font-size: .95rem; line-height: 1.45; }
+  .abstract { padding: 1rem 1.25rem 1.5rem; margin-bottom: 3rem; }
+  .abstract .label { margin-bottom: .6rem; }
   .abstract .label { font-size: 1.25rem; }
   .abstract p.lede { font-size: 1.25rem; }
   main section + section { margin-top: 3rem; padding-top: 2.5rem; }
@@ -390,7 +411,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
       <li><a href="https://www.linkedin.com/in/danny-collinson" data-print="linkedin.com/in/danny-collinson"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
       <li><a href="https://github.com/dannycollinson" data-print="github.com/dannycollinson"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
       <li><a href="mailto:danny@dannycollinson.com" data-print="danny@dannycollinson.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
-      <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Résumé (PDF)</a></li>
+      <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Résumé<span class="pdf"> (PDF)</span></span></a></li>
     </ul>
 
     <button class="theme-toggle" type="button">
@@ -418,7 +439,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           <p class="lede">Data engineer at Nationwide and co-founder of Mavira&nbsp;AI, building data and machine learning systems across insurance, biology, geospatial, and astrophysics.</p>
         </div>
         <h2><span class="n">1</span>About</h2>
-        <p>Data Engineer at Nationwide and Caltech graduate with six years of experience building data and machine learning solutions in academic and industry settings. Skilled at developing pipelines for processing and analyzing large datasets across insurance, biological, geospatial, and astrophysics applications, I am also experienced in applying advanced machine learning techniques, including state-of-the-art vision and language models. As co-founder of a pre-seed AI startup, I designed and engineered our machine learning models, data pipelines, databases, and underlying infrastructure. I have significant experience developing statistical models to extract insights from complex datasets, including teaching graduate students at Caltech. With a diverse set of experiences, a deep skill set, and unmatched determination, I am equipped to have a major impact on any team.</p>
+        <p>Data Engineer at Nationwide and Caltech graduate with six years of experience building data and machine learning solutions in academic and industry settings. Skilled at developing pipelines for processing and analyzing large datasets across insurance, biological, geospatial, and astrophysics applications, I am also experienced in applying advanced machine learning techniques, including state-of-the-art vision and language models. As co-founder of a pre-seed AI startup, I designed and engineered our machine learning models, data pipelines, databases, and underlying infrastructure. I have significant experience developing statistical models to extract insights from complex datasets, including teaching graduate students at Caltech. With a diverse set of experiences, a deep skill set, and unmatched determination, I am equipped to tackle any challenge that I face and make a major impact on any team.</p>
       </section>
 
       <section id="experience">
@@ -438,21 +459,27 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <p class="role-line"><span class="role-title">Data Scientist</span><span class="date">Apr 2025 – Dec 2025</span></p>
             <ul>
               <li>Developed a machine learning model to predict customer responsiveness to alerts from a smart home device that is expected to save the company millions of dollars in prevented property claims</li>
-              <li>Implemented a geospatial data engineering pipeline responsible for evaluating the efficacy of the company’s hail notification system, which is expected to prevent millions of dollars in auto claims</li>
+              <li>Implemented a geospatial data engineering pipeline responsible for evaluating the efficacy of the company's hail notification system, which is expected to prevent millions of dollars in auto claims</li>
               <li>Engineered a Python package with utilities for common data science tasks, interacting with AWS, and more, making everyday workflows more efficient</li>
             </ul>
           </div>
         </article>
 
-        <article class="entry">
-          <h3><a href="https://maviraai.com">Mavira AI</a></h3>
-          <div class="role">
-            <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
-            <ul>
-              <li>Co-founder and CTO for pre-seed AI startup for personalized and sustainable fashion recommendations</li>
-              <li>Transformed a business idea into reality by designing data pipelines, ML training and inference frameworks, and PostgreSQL databases, all custom-built to develop models using PyTorch locally and on Google Cloud and serve them to the production website</li>
-            </ul>
+        <article class="entry with-fig">
+          <div>
+            <h3><a href="https://maviraai.com">Mavira AI</a></h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
+              <ul>
+                <li>Co-founder and CTO for pre-seed AI startup for personalized and sustainable fashion recommendations</li>
+                <li>Transformed a business idea into reality by designing data pipelines, ML training and inference frameworks, and PostgreSQL databases, all custom-built to develop models using PyTorch locally and on Google Cloud and serve them to the production website through Cloudflare and Vercel</li>
+              </ul>
+            </div>
           </div>
+          <figure class="fig">
+            <img class="contain" src="images/mavira-m-icon-transparent-0640.webp" width="640" height="640" loading="lazy" alt="The Mavira logo">
+            <figcaption><b>Fig. 1.</b> The Mavira logo.</figcaption>
+          </figure>
         </article>
 
         <article class="entry with-fig">
@@ -467,7 +494,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img class="top bright" src="images/bebi_screenshot.webp" width="723" height="881" loading="lazy" alt="A screenshot from the course Danny Collinson was a TA for">
-            <figcaption><b>Fig. 1.</b> Course notes from Introduction to Data Analysis in the Biological Sciences.</figcaption>
+            <figcaption><b>Fig. 2.</b> Course notes from Introduction to Data Analysis in the Biological Sciences.</figcaption>
           </figure>
         </article>
 
@@ -480,13 +507,13 @@ tbody tr:last-child td { padding-bottom: .65rem; }
                 <li>Developed 2 new statistical metrics for analysis of large experimental datasets that were used to improve model performance</li>
                 <li>Implemented advanced machine learning techniques in PyTorch to improve data processing efficiency and reduce costs</li>
                 <li>Deployed monitoring tools to the data science and QA teams in collaboration with a 20-person cross-functional team, ensuring data integrity for downstream processing and models</li>
-                <li>Listed as an inventor on Recursion’s patent application <a href="https://patents.google.com/patent/US20260171189A1"><em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></a></li>
+                <li>Listed as an inventor on Recursion's patent application <a href="https://patents.google.com/patent/US20260171189A1"><em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></a></li>
               </ul>
             </div>
           </div>
           <figure class="fig">
             <img src="images/fm_cell.webp" width="800" height="800" loading="lazy" alt="A fluorescence microscopy image like those Danny Collinson worked on at Recursion">
-            <figcaption><b>Fig. 2.</b> A fluorescence microscopy image of the kind analyzed at Recursion.</figcaption>
+            <figcaption><b>Fig. 3.</b> A fluorescence microscopy image of the kind analyzed at Recursion.</figcaption>
           </figure>
         </article>
 
@@ -497,13 +524,13 @@ tbody tr:last-child td { padding-bottom: .65rem; }
               <p class="role-line"><span class="role-title">Computational Biology Researcher</span><span class="date">May 2022 – Sep 2022</span></p>
               <ul>
                 <li>Built data pipeline leveraging deep learning and statistical modeling to accelerate image processing speed by a factor of 100</li>
-                <li>Automated microscopy analysis and increased measurement accuracy by an estimated 10% for a <a href="https://doi.org/10.1016/j.cell.2025.12.041">publication in <em>Cell</em></a></li>
+                <li>Automated microscopy analysis and increased measurement accuracy by an estimated 10% for the <em>Cell</em> paper <a href="https://doi.org/10.1016/j.cell.2025.12.041">“Symbiotic entrenchment through ecological Catch-22”</a> (2026)</li>
               </ul>
             </div>
           </div>
           <figure class="fig">
             <img src="images/fm_cell_array.webp" width="800" height="666" loading="lazy" alt="A group of cells under fluorescence microscopy similar to those worked on by Danny Collinson">
-            <figcaption><b>Fig. 3.</b> Cells under fluorescence microscopy.</figcaption>
+            <figcaption><b>Fig. 4.</b> Cells under fluorescence microscopy.</figcaption>
           </figure>
         </article>
 
@@ -520,7 +547,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img src="images/space.webp" width="800" height="862" loading="lazy" alt="An image of a galaxy containing ULXs like the ones Danny Collinson studied">
-            <figcaption><b>Fig. 4.</b> A galaxy hosting ultraluminous X-ray sources (ULXs).</figcaption>
+            <figcaption><b>Fig. 5.</b> A galaxy hosting ultraluminous X-ray sources (ULXs).</figcaption>
           </figure>
         </article>
       </section>
@@ -531,6 +558,8 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           <p><span class="deg">B.S., Computation and Neural Systems</span> (AI + Neuro)<br><span class="school"><a href="https://www.caltech.edu">California Institute of Technology</a></span></p>
           <p class="date">Sep 2019 – Jun 2024</p>
         </div>
+        <p class="edu-detail"><span class="k">Relevant coursework:</span> Large Language and Vision Models; LLMs as Agents; Deep Learning; Machine Learning and Data Mining; Data Analysis and Statistical Inference; Relational Databases; Computational Biology and Bioinformatics</p>
+        <p class="edu-detail"><span class="k">Activities:</span> Parker Lab research; teaching assistant; Caltech baseball (pitcher, 2019⁠–⁠2022)</p>
       </section>
 
       <section id="skills">
@@ -541,14 +570,17 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           <table>
             <thead><tr><th scope="col">Area</th><th scope="col">Tools &amp; methods</th><th scope="col">Level</th></tr></thead>
             <tbody>
-              <tr><td>Machine learning</td><td>PyTorch, scikit-learn</td><td>Advanced</td></tr>
-              <tr><td>Scientific computing</td><td>NumPy, pandas, SciPy</td><td>Advanced</td></tr>
-              <tr><td>Visualization</td><td>Matplotlib, Bokeh, Jupyter</td><td>Advanced</td></tr>
-              <tr><td>Software &amp; data</td><td>SQL, git, GitHub, Bash, Linux</td><td>Proficient</td></tr>
+              <tr><td>Machine learning</td><td>PyTorch, PyTorch Lightning, scikit-learn, TensorFlow</td><td>Advanced</td></tr>
+              <tr><td>AI</td><td>LLMs, computer vision, deep learning</td><td>Advanced</td></tr>
+              <tr><td>Scientific computing</td><td>NumPy, pandas, Polars, SciPy</td><td>Advanced</td></tr>
+              <tr><td>Software &amp; data</td><td>SQL, PostgreSQL, MySQL, git, GitHub, Bash, Linux (I use Arch, btw)</td><td>Advanced</td></tr>
+              <tr><td>Statistics</td><td>Statistical modeling, large datasets, Bayesian modeling and inference with Stan</td><td>Intermediate—Advanced</td></tr>
+              <tr><td>Visualization</td><td>HoloViews, hvPlot, Bokeh, Matplotlib, Jupyter</td><td>Intermediate—Advanced</td></tr>
               <tr><td>Cloud &amp; HPC</td><td>AWS, GCP, Docker, Slurm</td><td>Intermediate</td></tr>
-              <tr><td>Tooling</td><td>Shell scripts, MCMC, APIs</td><td>Intermediate</td></tr>
-              <tr><td>AI</td><td>LLMs, computer vision, deep learning</td><td>—</td></tr>
-              <tr><td>Statistics</td><td>Statistical modeling, large datasets, Bayesian methods</td><td>—</td></tr>
+              <tr><td>Data platforms</td><td>Snowflake, Databricks, Teradata</td><td>Intermediate</td></tr>
+              <tr><td>Web development</td><td>TypeScript, JavaScript, Vercel, Supabase, Cloudflare, Node.js, Next.js</td><td>Intermediate</td></tr>
+              <tr><td>Tooling</td><td>Shell scripting, APIs, CI/CD, Claude Code, MCPs</td><td>Intermediate</td></tr>
+              <tr><td>Other languages</td><td>R, Julia, MATLAB, Mathematica, Java, LaTeX</td><td>Novice—Intermediate</td></tr>
             </tbody>
           </table>
         </figure>
@@ -563,7 +595,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <p class="role-line"><span class="role-title">Author and maintainer</span><span class="date">Apr 2025 – Oct 2025</span></p>
             <ul>
               <li>Published <a href="https://pypi.org/project/pytorch-focalloss/">pytorch-focalloss</a> on PyPI, an open-source package of PyTorch implementations of binary and multi-class focal loss</li>
-              <li>Designed drop-in replacements for PyTorch’s <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
+              <li>Designed drop-in replacements for PyTorch's <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
               <li>Built benchmarks comparing run time and memory usage against the standard loss functions, along with a demo notebook</li>
             </ul>
           </div>
@@ -583,7 +615,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img src="images/iss.webp" width="800" height="600" loading="lazy" alt="The ISS, which houses the instruments that collected the data used in this project">
-            <figcaption><b>Fig. 5.</b> The ISS, home to the instrument that collected the project’s data.</figcaption>
+            <figcaption><b>Fig. 6.</b> The ISS, home to the instrument that collected the project's data.</figcaption>
           </figure>
         </article>
 
@@ -595,14 +627,24 @@ tbody tr:last-child td { padding-bottom: .65rem; }
               <ul>
                 <li>Orchestrated training of multi-GPU PyTorch models on HPC clusters using Slurm Bash scripts to enable powerful classifiers</li>
                 <li>Developed a pipeline to process over 224k chest x-rays, adding augmentations to further improve model diagnosis accuracy</li>
-                <li>Placed 3rd as a solo contestant competing against teams of 5 in Caltech’s annual machine learning competition</li>
+                <li>Placed 3rd as a solo contestant competing against teams of 5 in Caltech's annual machine learning competition</li>
               </ul>
             </div>
           </div>
           <figure class="fig">
             <img src="images/chest_xray.webp" width="800" height="816" loading="lazy" alt="A chest x-ray like the ones used in this project">
-            <figcaption><b>Fig. 6.</b> A chest x-ray of the kind in the CheXpert dataset.</figcaption>
+            <figcaption><b>Fig. 7.</b> A chest x-ray of the kind in the CheXpert dataset.</figcaption>
           </figure>
+        </article>
+
+        <article class="entry">
+          <h3>Bayesian Modeling of <i>Caulobacter</i> Growth Time</h3>
+          <div class="role">
+            <p class="role-line"><span class="date">Jan 2022 – Mar 2022</span></p>
+            <ul>
+              <li>Generated and evaluated multi-hierarchical Bayesian models using visualization, prior checks, MCMC with Stan, posterior checks, parameter estimation, and model comparison methods</li>
+            </ul>
+          </div>
         </article>
       </section>
 
