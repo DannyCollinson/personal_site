@@ -4,7 +4,8 @@ Source for [dannycollinson.com](https://dannycollinson.com), a one-page personal
 
 ## Layout
 
-- `index.html`: the whole site, including its CSS and a small script for the light/dark toggle and the nav that highlights the current section. There is no build step. The only outside dependency is the Newsreader font from Google Fonts.
+- `index.html`: the whole site, including its CSS and a small script for the light/dark toggle and the nav that highlights the current section. There is no build step and nothing is loaded from other sites.
+- `fonts/`: Newsreader, self-hosted as variable WOFF2 files (roman and italic, with optical size 6–72 and weight 300–700), cut down to Latin characters, plus its license (`OFL.txt`). Before using a character outside Latin-1 or common punctuation, check that the subset includes it.
 - `images/`: figures (640px-wide WebP), the headshot (`profile_photo.webp` for the page, `profile_photo.jpg` for link previews), and the Apple touch icon.
 - `assets/Danny_Collinson-resume.pdf`: the résumé linked from the sidebar.
 - `favicon.ico`, `CNAME`: the favicon and the custom domain.
