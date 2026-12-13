@@ -258,6 +258,7 @@ figure { margin: 0; }
   filter: var(--fig-filter);
 }
 .fig img.top { object-position: top; }
+.fig img.contain { object-fit: contain; }
 [data-theme="dark"] .fig img.bright { filter: brightness(.78); }
 .fig figcaption, .tbl figcaption { font-size: .85rem; line-height: 1.4; color: var(--ink-2); margin-top: .55rem; }
 .fig figcaption b, .tbl figcaption b { color: var(--accent); font-weight: 600; }
@@ -458,21 +459,27 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <p class="role-line"><span class="role-title">Data Scientist</span><span class="date">Apr 2025 – Dec 2025</span></p>
             <ul>
               <li>Developed a machine learning model to predict customer responsiveness to alerts from a smart home device that is expected to save the company millions of dollars in prevented property claims</li>
-              <li>Implemented a geospatial data engineering pipeline responsible for evaluating the efficacy of the company’s hail notification system, which is expected to prevent millions of dollars in auto claims</li>
+              <li>Implemented a geospatial data engineering pipeline responsible for evaluating the efficacy of the company's hail notification system, which is expected to prevent millions of dollars in auto claims</li>
               <li>Engineered a Python package with utilities for common data science tasks, interacting with AWS, and more, making everyday workflows more efficient</li>
             </ul>
           </div>
         </article>
 
-        <article class="entry">
-          <h3><a href="https://maviraai.com">Mavira AI</a></h3>
-          <div class="role">
-            <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
-            <ul>
-              <li>Co-founder and CTO for pre-seed AI startup for personalized and sustainable fashion recommendations</li>
-              <li>Transformed a business idea into reality by designing data pipelines, ML training and inference frameworks, and PostgreSQL databases, all custom-built to develop models using PyTorch locally and on Google Cloud and serve them to the production website</li>
-            </ul>
+        <article class="entry with-fig">
+          <div>
+            <h3><a href="https://maviraai.com">Mavira AI</a></h3>
+            <div class="role">
+              <p class="role-line"><span class="role-title">Co-Founder and CTO</span><span class="date">Oct 2025 – Present</span></p>
+              <ul>
+                <li>Co-founder and CTO for pre-seed AI startup for personalized and sustainable fashion recommendations</li>
+                <li>Transformed a business idea into reality by designing data pipelines, ML training and inference frameworks, and PostgreSQL databases, all custom-built to develop models using PyTorch locally and on Google Cloud and serve them to the production website through Cloudflare and Vercel</li>
+              </ul>
+            </div>
           </div>
+          <figure class="fig">
+            <img class="contain" src="images/mavira-m-icon-transparent-0640.webp" width="640" height="640" loading="lazy" alt="The Mavira logo">
+            <figcaption><b>Fig. 1.</b> The Mavira logo.</figcaption>
+          </figure>
         </article>
 
         <article class="entry with-fig">
@@ -487,7 +494,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img class="top bright" src="images/bebi_screenshot.webp" width="723" height="881" loading="lazy" alt="A screenshot from the course Danny Collinson was a TA for">
-            <figcaption><b>Fig. 1.</b> Course notes from Introduction to Data Analysis in the Biological Sciences.</figcaption>
+            <figcaption><b>Fig. 2.</b> Course notes from Introduction to Data Analysis in the Biological Sciences.</figcaption>
           </figure>
         </article>
 
@@ -500,13 +507,13 @@ tbody tr:last-child td { padding-bottom: .65rem; }
                 <li>Developed 2 new statistical metrics for analysis of large experimental datasets that were used to improve model performance</li>
                 <li>Implemented advanced machine learning techniques in PyTorch to improve data processing efficiency and reduce costs</li>
                 <li>Deployed monitoring tools to the data science and QA teams in collaboration with a 20-person cross-functional team, ensuring data integrity for downstream processing and models</li>
-                <li>Listed as an inventor on Recursion’s patent application <a href="https://patents.google.com/patent/US20260171189A1"><em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></a></li>
+                <li>Listed as an inventor on Recursion's patent application <a href="https://patents.google.com/patent/US20260171189A1"><em>Systems and Methods for Generating Screening Maps Using Intron-Targeted Controls</em></a></li>
               </ul>
             </div>
           </div>
           <figure class="fig">
             <img src="images/fm_cell.webp" width="800" height="800" loading="lazy" alt="A fluorescence microscopy image like those Danny Collinson worked on at Recursion">
-            <figcaption><b>Fig. 2.</b> A fluorescence microscopy image of the kind analyzed at Recursion.</figcaption>
+            <figcaption><b>Fig. 3.</b> A fluorescence microscopy image of the kind analyzed at Recursion.</figcaption>
           </figure>
         </article>
 
@@ -523,7 +530,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img src="images/fm_cell_array.webp" width="800" height="666" loading="lazy" alt="A group of cells under fluorescence microscopy similar to those worked on by Danny Collinson">
-            <figcaption><b>Fig. 3.</b> Cells under fluorescence microscopy.</figcaption>
+            <figcaption><b>Fig. 4.</b> Cells under fluorescence microscopy.</figcaption>
           </figure>
         </article>
 
@@ -540,7 +547,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img src="images/space.webp" width="800" height="862" loading="lazy" alt="An image of a galaxy containing ULXs like the ones Danny Collinson studied">
-            <figcaption><b>Fig. 4.</b> A galaxy hosting ultraluminous X-ray sources (ULXs).</figcaption>
+            <figcaption><b>Fig. 5.</b> A galaxy hosting ultraluminous X-ray sources (ULXs).</figcaption>
           </figure>
         </article>
       </section>
@@ -564,16 +571,16 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <thead><tr><th scope="col">Area</th><th scope="col">Tools &amp; methods</th><th scope="col">Level</th></tr></thead>
             <tbody>
               <tr><td>Machine learning</td><td>PyTorch, PyTorch Lightning, scikit-learn, TensorFlow</td><td>Advanced</td></tr>
+              <tr><td>AI</td><td>LLMs, computer vision, deep learning</td><td>Advanced</td></tr>
               <tr><td>Scientific computing</td><td>NumPy, pandas, Polars, SciPy</td><td>Advanced</td></tr>
-              <tr><td>Visualization</td><td>Matplotlib, Bokeh, Jupyter</td><td>Advanced</td></tr>
-              <tr><td>Software &amp; data</td><td>SQL, PostgreSQL, MySQL, git, GitHub, Bash, Linux</td><td>Proficient</td></tr>
+              <tr><td>Software &amp; data</td><td>SQL, PostgreSQL, MySQL, git, GitHub, Bash, Linux (I use Arch, btw)</td><td>Advanced</td></tr>
+              <tr><td>Statistics</td><td>Statistical modeling, large datasets, Bayesian modeling and inference with Stan</td><td>Intermediate—Advanced</td></tr>
+              <tr><td>Visualization</td><td>HoloViews, hvPlot, Bokeh, Matplotlib, Jupyter</td><td>Intermediate—Advanced</td></tr>
               <tr><td>Cloud &amp; HPC</td><td>AWS, GCP, Docker, Slurm</td><td>Intermediate</td></tr>
-              <tr><td>Web development</td><td>TypeScript, JavaScript, Vercel, Supabase, Cloudflare</td><td>—</td></tr>
-              <tr><td>Data platforms</td><td>Snowflake, Databricks, Teradata</td><td>—</td></tr>
-              <tr><td>Tooling</td><td>Shell scripts, MCMC, APIs</td><td>Intermediate</td></tr>
-              <tr><td>AI</td><td>LLMs, computer vision, deep learning</td><td>—</td></tr>
-              <tr><td>Statistics</td><td>Statistical modeling, large datasets, Bayesian inference with Stan</td><td>—</td></tr>
-              <tr><td>Other languages</td><td>R, Julia, MATLAB, Mathematica, Java, LaTeX</td><td>—</td></tr>
+              <tr><td>Data platforms</td><td>Snowflake, Databricks, Teradata</td><td>Intermediate</td></tr>
+              <tr><td>Web development</td><td>TypeScript, JavaScript, Vercel, Supabase, Cloudflare, Node.js, Next.js</td><td>Intermediate</td></tr>
+              <tr><td>Tooling</td><td>Shell scripting, APIs, CI/CD, Claude Code, MCPs</td><td>Intermediate</td></tr>
+              <tr><td>Other languages</td><td>R, Julia, MATLAB, Mathematica, Java, LaTeX</td><td>Novice—Intermediate</td></tr>
             </tbody>
           </table>
         </figure>
@@ -588,7 +595,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
             <p class="role-line"><span class="role-title">Author and maintainer</span><span class="date">Apr 2025 – Oct 2025</span></p>
             <ul>
               <li>Published <a href="https://pypi.org/project/pytorch-focalloss/">pytorch-focalloss</a> on PyPI, an open-source package of PyTorch implementations of binary and multi-class focal loss</li>
-              <li>Designed drop-in replacements for PyTorch’s <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
+              <li>Designed drop-in replacements for PyTorch's <code>BCEWithLogitsLoss</code> and <code>CrossEntropyLoss</code> that support all of their arguments, plus multi-label classification and per-class weighting</li>
               <li>Built benchmarks comparing run time and memory usage against the standard loss functions, along with a demo notebook</li>
             </ul>
           </div>
@@ -608,7 +615,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
           </div>
           <figure class="fig">
             <img src="images/iss.webp" width="800" height="600" loading="lazy" alt="The ISS, which houses the instruments that collected the data used in this project">
-            <figcaption><b>Fig. 5.</b> The ISS, home to the instrument that collected the project’s data.</figcaption>
+            <figcaption><b>Fig. 6.</b> The ISS, home to the instrument that collected the project's data.</figcaption>
           </figure>
         </article>
 
@@ -620,13 +627,13 @@ tbody tr:last-child td { padding-bottom: .65rem; }
               <ul>
                 <li>Orchestrated training of multi-GPU PyTorch models on HPC clusters using Slurm Bash scripts to enable powerful classifiers</li>
                 <li>Developed a pipeline to process over 224k chest x-rays, adding augmentations to further improve model diagnosis accuracy</li>
-                <li>Placed 3rd as a solo contestant competing against teams of 5 in Caltech’s annual machine learning competition</li>
+                <li>Placed 3rd as a solo contestant competing against teams of 5 in Caltech's annual machine learning competition</li>
               </ul>
             </div>
           </div>
           <figure class="fig">
             <img src="images/chest_xray.webp" width="800" height="816" loading="lazy" alt="A chest x-ray like the ones used in this project">
-            <figcaption><b>Fig. 6.</b> A chest x-ray of the kind in the CheXpert dataset.</figcaption>
+            <figcaption><b>Fig. 7.</b> A chest x-ray of the kind in the CheXpert dataset.</figcaption>
           </figure>
         </article>
 
