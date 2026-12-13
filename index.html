@@ -19,10 +19,23 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<link rel="preload" href="fonts/Newsreader-Roman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Newsreader, self-hosted (SIL OFL 1.1, see fonts/OFL.txt): Latin subset, opsz 6-72, wght 300-700 */
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/Newsreader-Roman.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/Newsreader-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --paper: #f5f0e6;
@@ -224,7 +237,6 @@ main section + section::before {
 }
 h2 .n { font-variant-numeric: lining-nums; color: var(--accent); font-weight: 500; }
 p { margin: 0 0 1rem; }
-.intro { color: var(--ink-2); }
 
 /* entries */
 .entry { padding: 1.75rem 0; border-top: 1px solid var(--rule); }
@@ -245,7 +257,7 @@ p { margin: 0 0 1rem; }
 }
 .role-title { font-style: italic; color: var(--blue); }
 .date { color: var(--ink-3); font-size: .95rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.entry ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.entry ul { margin: 0; padding-left: 1.1em; }
 .entry li { margin: .3rem 0; padding-left: .15rem; }
 .entry li::marker { color: var(--accent); }
 
@@ -268,7 +280,7 @@ figure { margin: 0; }
 .edu p { margin: 0; }
 .edu .deg { font-weight: 600; }
 .edu .school { color: var(--ink-2); }
-.edu-detail { margin: .9rem 0 0; color: var(--ink-2); }
+.edu-detail { margin: .9rem 0 0; }
 .edu-detail + .edu-detail { margin-top: .4rem; }
 .edu-detail .k { font-style: italic; color: var(--blue); }
 
@@ -284,7 +296,7 @@ table {
   line-height: 1.45;
 }
 thead th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: .5rem .75rem; }
-td { padding: .45rem .75rem; vertical-align: top; color: var(--ink-2); }
+td { padding: .45rem .75rem; vertical-align: top; }
 th:first-child, td:first-child { padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; white-space: nowrap; }
 td:first-child { color: var(--blue); font-style: italic; }
