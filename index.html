@@ -298,18 +298,35 @@ tbody tr:last-child td { padding-bottom: .65rem; }
 @media (max-width: 860px) {
   body { font-size: 1.0625rem; }
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: relative; height: auto; overflow: visible; padding: 2.5rem 1.25rem 2rem; gap: 1.5rem; }
+  .sidebar { position: relative; height: auto; overflow: visible; padding: 1.5rem 1.25rem 1rem; gap: .6rem; }
   .sidebar::after { top: auto; left: 0; width: auto; height: 5px; border: 0; border-top: 1px solid var(--margin); border-bottom: 1px solid var(--margin); }
-  .toc ol { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .portrait { width: 104px; height: 104px; margin: 0 auto .4rem; }
+  /* contents and links: one line each, centered under the headshot */
+  .toc .label { display: none; }
+  .toc ol, .contact {
+    display: flex; flex-wrap: nowrap; justify-content: center; justify-content: safe center; gap: 0 .6em;
+    overflow-x: auto; scrollbar-width: none;
+    /* scale with the viewport so all five sections fit on one line down to ~320px */
+    font-size: min(.95rem, calc((100vw - 2.5rem) / 24.5)); white-space: nowrap;
+    font-variation-settings: "opsz" 24; /* small sizes otherwise get the wider low-opsz cut */
+  }
+  .contact { gap: 0 1.2em; }
+  .toc ol::-webkit-scrollbar, .contact::-webkit-scrollbar { display: none; }
+  .toc a { gap: .25em; padding: .1rem 0; }
+  .toc .n { width: auto; }
   .toc a[aria-current]::after { content: none; }
-  .contact { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .theme-toggle { position: absolute; top: 2.5rem; right: 1.25rem; margin: 0; }
+  .contact a { gap: .35rem; padding: .1rem 0; }
+  .contact .pdf { display: none; }
+  .theme-toggle { position: absolute; top: 1.5rem; right: 1.25rem; margin: 0; padding: .45rem; }
+  .theme-label { display: none; }
   /* the title block directly below repeats these on small screens */
   .sidebar .name, .tagline, .roles { display: none; }
-  main { padding: 2.5rem 1.25rem 5rem; }
-  .titleblock h1 { font-size: 2rem; }
-  .affil { flex-direction: column; gap: 0; }
-  .abstract { padding: 1.25rem 1.25rem 1.5rem; margin-bottom: 3rem; }
+  main { padding: 1.75rem 1.25rem 5rem; }
+  .titleblock { margin-bottom: 1.5rem; }
+  .titleblock h1 { font-size: 1.85rem; margin-bottom: .6rem; }
+  .affil { flex-direction: column; gap: 0; font-size: .95rem; line-height: 1.45; }
+  .abstract { padding: 1rem 1.25rem 1.5rem; margin-bottom: 3rem; }
+  .abstract .label { margin-bottom: .6rem; }
   .abstract .label { font-size: 1.25rem; }
   .abstract p.lede { font-size: 1.25rem; }
   main section + section { margin-top: 3rem; padding-top: 2.5rem; }
@@ -390,7 +407,7 @@ tbody tr:last-child td { padding-bottom: .65rem; }
       <li><a href="https://www.linkedin.com/in/danny-collinson" data-print="linkedin.com/in/danny-collinson"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
       <li><a href="https://github.com/dannycollinson" data-print="github.com/dannycollinson"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
       <li><a href="mailto:danny@dannycollinson.com" data-print="danny@dannycollinson.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
-      <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Résumé (PDF)</a></li>
+      <li class="resume"><a href="assets/Danny_Collinson-resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Résumé<span class="pdf"> (PDF)</span></span></a></li>
     </ul>
 
     <button class="theme-toggle" type="button">
