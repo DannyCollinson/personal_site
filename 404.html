@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Danny Collinson</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171511">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#f5f0e6"}catch(e){}</script>
+<link rel="preload" href="/fonts/Newsreader-Roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* GitHub Pages serves this page at any missing path, so every URL here starts at the site root. */
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Roman.woff2") format("woff2"); font-style: normal; font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400 600; font-display: swap; }
+:root { color-scheme: light; --paper: #f5f0e6; --ink: #221f1a; --ink-2: #4f493f; --ink-3: #6f685b; --rule: #b3c3d6; --accent: #b23a26; --blue: #34506e; --tint: #e7e4dd; --margin: #e0806b; }
+[data-theme="dark"] { color-scheme: dark; --paper: #171511; --ink: #ebe4d6; --ink-2: #bdb5a5; --ink-3: #958c7c; --rule: #3a4452; --accent: #ec7a5f; --blue: #7c98b8; --tint: #242320; --margin: #a8483a; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid; place-items: center;
+  padding: 2rem 1.25rem;
+  background: var(--paper); color: var(--ink);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-size: 1.1875rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 34rem; width: 100%; }
+.note { padding: 1.6rem 2.25rem 1.9rem; background: var(--tint); border-radius: 3px; border-left: 2px solid var(--margin); }
+.label {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 0 .9rem;
+  font-size: 1rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.label::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+h1 { display: flex; align-items: baseline; gap: 1rem; margin: 0 0 .75rem; font-size: 1.65rem; line-height: 1.2; font-weight: 600; }
+h1 .n { color: var(--accent); font-weight: 500; }
+p { margin: 0 0 1rem; }
+.where { font-style: italic; color: var(--blue); overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.back { margin: 0; }
+@media (max-width: 860px) { body { font-size: 1.0625rem; } .note { padding: 1.1rem 1.25rem 1.4rem; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="note">
+    <p class="label">Erratum</p>
+    <h1><span class="n">404</span>Page not found</h1>
+    <p>The page <span class="where" id="where">you asked for</span> does not appear in this version of the manuscript. It may have been moved, retracted, or never submitted.</p>
+    <p class="back"><a href="/">Return to the main text →</a></p>
+  </div>
+</main>
+<script>
+(() => {
+  let path = location.pathname;
+  try { path = decodeURI(path); } catch (e) {}
+  if (path && path !== "/") document.getElementById("where").textContent = path;
+})();
+</script>
+</body>
+</html>
