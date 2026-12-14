@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Source for images/og-card.png, the 1200x630 link-preview image (og:image).
+  After changing the title block or abstract on the main page, update this file to match and re-render it:
+
+    google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=1200,630 --screenshot=images/og-card.png tools/og-card.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link preview card</title>
+<style>
+@font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-Roman.woff2") format("woff2"); font-style: normal; font-weight: 400 600; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400 600; }
+:root { --paper: #171511; --ink: #ebe4d6; --ink-2: #bdb5a5; --ink-3: #958c7c; --accent: #ec7a5f; --blue: #7c98b8; --tint: #242320; --margin: #a8483a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative;
+  background: var(--paper); color: var(--ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 120px 0 170px;
+}
+/* the notebook margin: a double red rule */
+body::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 96px; width: 7px;
+  border-left: 2px solid var(--margin); border-right: 2px solid var(--margin);
+}
+.titleblock { text-align: center; }
+h1 { margin: 0 0 22px; font-size: 64px; line-height: 1.08; font-weight: 500; letter-spacing: -.015em; }
+h1 sup { color: var(--accent); font-size: .4em; font-weight: 400; line-height: 0; margin-left: .08em; }
+h1 .subtitle { display: block; font-size: .78em; font-weight: 400; margin-top: 4px; }
+.affil { margin: 0; padding: 0; list-style: none; display: flex; justify-content: center; gap: 0 32px; font-size: 25px; font-style: italic; color: var(--blue); }
+.affil sup { color: var(--accent); font-size: .6em; margin-right: .15em; }
+.abstract { margin-top: 44px; padding: 22px 40px 26px; background: var(--tint); border-radius: 4px; }
+.label { display: flex; align-items: center; gap: 18px; margin: 0 0 10px; font-size: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.label::before, .label::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+.lede { margin: 0; text-align: center; text-wrap: balance; font-size: 27px; line-height: 1.38; }
+.url { position: absolute; right: 120px; bottom: 30px; font-size: 22px; color: var(--ink-3); letter-spacing: .02em; }
+</style>
+</head>
+<body>
+  <div class="titleblock">
+    <h1>Danny Collinson<sup>1,2,3</sup>:<span class="subtitle">Data Science, AI, and Engineering</span></h1>
+    <ul class="affil">
+      <li><sup>1</sup>Data Engineer, Nationwide</li>
+      <li><sup>2</sup>Co-Founder &amp; CTO, Mavira AI</li>
+      <li><sup>3</sup>Caltech CNS ’24</li>
+    </ul>
+  </div>
+  <div class="abstract">
+    <p class="label">Abstract</p>
+    <p class="lede">I build data pipelines and machine learning models for large, messy datasets, from hailstorms and insurance claims to cell microscopy, X-ray sources in distant galaxies, and fashion.</p>
+  </div>
+  <p class="url">dannycollinson.com</p>
+</body>
+</html>
